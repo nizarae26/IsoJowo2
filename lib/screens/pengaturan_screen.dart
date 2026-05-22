@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../providers/theme_notifier.dart';
 import '../theme/app_theme.dart';
+import 'login_screen.dart';
 
 class PengaturanScreen extends StatelessWidget {
   const PengaturanScreen({super.key});
@@ -8,120 +10,106 @@ class PengaturanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
+    final isGuest = Supabase.instance.client.auth.currentUser == null;
 
     return Stack(
       fit: StackFit.expand,
       children: [
-        // ── Batik background decoration ──────────────────────────
         Opacity(
-          opacity: 0.08,
-          child: Image.network(
-            'https://api.builder.io/api/v1/image/assets/TEMP/08fd866c2beef0c7cbea717cffcaf7cf85516ab9?width=1536',
+          opacity: Theme.of(context).brightness == Brightness.dark ? 0.8 : 0.04,
+          child: Image.asset(
+            'assets/src/background.png',
             fit: BoxFit.cover,
           ),
         ),
-
-        SafeArea(
-          bottom: false,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ── Page title ────────────────────────────────────
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-                child: Text(
-                  'Pengaturan',
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w700,
-                    color: colors.titleText,
-                    letterSpacing: -1.0,
-                  ),
+        // FIX: SafeArea dilepas agar sinkron penuh di bawah AppBar HomeScreen
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              child: Text(
+                'Pengaturan',
+                style: TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w700,
+                  color: colors.titleText,
+                  letterSpacing: -1.0,
                 ),
               ),
-
-              // ── Scrollable body ───────────────────────────────
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // ── Section: Akun ─────────────────────────
-                      _SectionLabel(label: 'Akun', colors: colors),
-                      const SizedBox(height: 10),
-                      _SettingsCard(
-                        children: [
-                          _SettingsRow(
-                            label: 'Ubah Detail Akun',
-                            colors: colors,
-                            onTap: () {},
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      // ── Section: Aplikasi ──────────────────────
-                      _SectionLabel(label: 'Aplikasi', colors: colors),
-                      const SizedBox(height: 10),
-                      _SettingsCard(
-                        children: [
-                          // Theme toggle row
-                          _ThemeToggleRow(colors: colors),
-                          _RowDivider(color: colors.divider),
-                          _SettingsRow(
-                            label: 'Notifikasi',
-                            colors: colors,
-                            onTap: () {},
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 20),
-
-                      // ── Section: Dukungan dan Legal ────────────
-                      _SectionLabel(
-                          label: 'Dukungan dan Legal', colors: colors),
-                      const SizedBox(height: 10),
-                      _SettingsCard(
-                        children: [
-                          _SettingsRow(
-                            label: 'Hubungi Kami',
-                            colors: colors,
-                            onTap: () {},
-                          ),
-                          _RowDivider(color: colors.divider),
-                          _SettingsRow(
-                            label: 'Kebijakan Privasi',
-                            colors: colors,
-                            onTap: () {},
-                          ),
-                          _RowDivider(color: colors.divider),
-                          _SettingsRow(
-                            label: 'Tentang Aplikasi',
-                            colors: colors,
-                            onTap: () {
-                              _showTentangDialog(context, colors);
-                            },
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 32),
-
-                      // ── Keluar Button ──────────────────────────
-                      _KeluarButton(
-                        onTap: () {
-                          _showLogoutDialog(context, colors);
-                        },
-                      ),
-                    ],
-                  ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _SectionLabel(label: 'Akun', colors: colors),
+                    const SizedBox(height: 10),
+                    _SettingsCard(
+                      children: [
+                        _SettingsRow(
+                          label: 'Ubah Detail Akun',
+                          colors: colors,
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    _SectionLabel(label: 'Aplikasi', colors: colors),
+                    const SizedBox(height: 10),
+                    _SettingsCard(
+                      children: [
+                        _ThemeToggleRow(colors: colors),
+                        _RowDivider(color: colors.divider),
+                        _SettingsRow(
+                          label: 'Notifikasi',
+                          colors: colors,
+                          onTap: () {},
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    _SectionLabel(label: 'Dukungan dan Legal', colors: colors),
+                    const SizedBox(height: 10),
+                    _SettingsCard(
+                      children: [
+                        _SettingsRow(
+                          label: 'Hubungi Kami',
+                          colors: colors,
+                          onTap: () {},
+                        ),
+                        _RowDivider(color: colors.divider),
+                        _SettingsRow(
+                          label: 'Kebijakan Privasi',
+                          colors: colors,
+                          onTap: () {},
+                        ),
+                        _RowDivider(color: colors.divider),
+                        _SettingsRow(
+                          label: 'Tentang Aplikasi',
+                          colors: colors,
+                          onTap: () => _showTentangDialog(context, colors),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 32),
+                    _KeluarButton(
+                      isGuest: isGuest,
+                      onTap: isGuest
+                          ? () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                              );
+                            }
+                          : () => _showLogoutDialog(context, colors),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ],
     );
@@ -160,7 +148,18 @@ class PengaturanScreen extends StatelessWidget {
             ),
           ),
           ElevatedButton(
-            onPressed: () => Navigator.pop(ctx),
+            onPressed: () {
+              // 1. Tutup pop-up dialognya terlebih dahulu menggunakan context dialog (ctx)
+              Navigator.pop(ctx);
+
+              // 2. Redirect ke LoginScreen dan sapu bersih stack halaman sebelumnya menggunakan root context
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginScreen()),
+                (route) =>
+                    false, // Menghapus seluruh halaman lama agar tidak bisa di-back
+              );
+            },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFD02E2E),
               foregroundColor: Colors.white,
@@ -244,14 +243,9 @@ class PengaturanScreen extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Section label
-// ─────────────────────────────────────────────────────────────────
-
 class _SectionLabel extends StatelessWidget {
   final String label;
   final AppColors colors;
-
   const _SectionLabel({required this.label, required this.colors});
 
   @override
@@ -268,13 +262,8 @@ class _SectionLabel extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Settings card – groups multiple rows
-// ─────────────────────────────────────────────────────────────────
-
 class _SettingsCard extends StatelessWidget {
   final List<Widget> children;
-
   const _SettingsCard({required this.children});
 
   @override
@@ -285,11 +274,7 @@ class _SettingsCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.black, width: 1),
         boxShadow: const [
-          BoxShadow(
-            color: Colors.black,
-            blurRadius: 9.2,
-            offset: Offset(3, 3),
-          ),
+          BoxShadow(color: Colors.black, blurRadius: 9.2, offset: Offset(3, 3)),
         ],
       ),
       child: Column(children: children),
@@ -297,15 +282,10 @@ class _SettingsCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Single settings row with label + chevron
-// ─────────────────────────────────────────────────────────────────
-
 class _SettingsRow extends StatelessWidget {
   final String label;
   final AppColors colors;
   final VoidCallback onTap;
-
   const _SettingsRow({
     required this.label,
     required this.colors,
@@ -332,11 +312,7 @@ class _SettingsRow extends StatelessWidget {
                 ),
               ),
             ),
-            Icon(
-              Icons.chevron_right_rounded,
-              size: 28,
-              color: colors.cardText,
-            ),
+            Icon(Icons.chevron_right_rounded, size: 28, color: colors.cardText),
           ],
         ),
       ),
@@ -344,13 +320,8 @@ class _SettingsRow extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Theme toggle row (Dark / Light segmented picker)
-// ─────────────────────────────────────────────────────────────────
-
 class _ThemeToggleRow extends StatelessWidget {
   final AppColors colors;
-
   const _ThemeToggleRow({required this.colors});
 
   @override
@@ -375,7 +346,6 @@ class _ThemeToggleRow extends StatelessWidget {
                   ),
                 ),
               ),
-              // Segmented toggle
               Container(
                 height: 32,
                 decoration: BoxDecoration(
@@ -385,20 +355,22 @@ class _ThemeToggleRow extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Dark segment
                     GestureDetector(
                       onTap: () => ThemeNotifier.instance.setDark(),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 250),
                         curve: Curves.easeInOut,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 6),
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: isDark
                               ? const Color(0xFF13324E)
                               : Colors.transparent,
                           borderRadius: const BorderRadius.horizontal(
-                              left: Radius.circular(20)),
+                            left: Radius.circular(20),
+                          ),
                         ),
                         child: Text(
                           'Dark',
@@ -411,20 +383,22 @@ class _ThemeToggleRow extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Light segment
                     GestureDetector(
                       onTap: () => ThemeNotifier.instance.setLight(),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 250),
                         curve: Curves.easeInOut,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 6),
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
                         decoration: BoxDecoration(
                           color: !isDark
                               ? const Color(0xFFF9EAD7)
                               : Colors.transparent,
                           borderRadius: const BorderRadius.horizontal(
-                              right: Radius.circular(20)),
+                            right: Radius.circular(20),
+                          ),
                         ),
                         child: Text(
                           'Light',
@@ -450,13 +424,8 @@ class _ThemeToggleRow extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Thin divider between rows
-// ─────────────────────────────────────────────────────────────────
-
 class _RowDivider extends StatelessWidget {
   final Color color;
-
   const _RowDivider({required this.color});
 
   @override
@@ -471,14 +440,10 @@ class _RowDivider extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────
-// Keluar (Logout) button
-// ─────────────────────────────────────────────────────────────────
-
 class _KeluarButton extends StatelessWidget {
   final VoidCallback onTap;
-
-  const _KeluarButton({required this.onTap});
+  final bool isGuest;
+  const _KeluarButton({required this.onTap, required this.isGuest});
 
   @override
   Widget build(BuildContext context) {
@@ -488,21 +453,17 @@ class _KeluarButton extends StatelessWidget {
         width: double.infinity,
         height: 52,
         decoration: BoxDecoration(
-          color: const Color(0xFFD02E2E),
+          color: isGuest ? const Color(0xFFC6964B) : const Color(0xFFD02E2E),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.black, width: 1),
           boxShadow: const [
-            BoxShadow(
-              color: Colors.black,
-              offset: Offset(2, 2),
-              blurRadius: 0,
-            ),
+            BoxShadow(color: Colors.black, offset: Offset(2, 2), blurRadius: 0),
           ],
         ),
-        child: const Center(
+        child: Center(
           child: Text(
-            'Keluar',
-            style: TextStyle(
+            isGuest ? 'Masuk / Daftar' : 'Keluar',
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
               color: Color(0xFFF3EDE7),
@@ -514,8 +475,6 @@ class _KeluarButton extends StatelessWidget {
     );
   }
 }
-
-// ── Preview ───────────────────────────────────────────────────────────────────
 
 class PengaturanScreenPreview extends StatelessWidget {
   const PengaturanScreenPreview({super.key});
@@ -530,9 +489,7 @@ class PengaturanScreenPreview extends StatelessWidget {
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           themeMode: themeMode,
-          home: const Scaffold(
-            body: PengaturanScreen(),
-          ),
+          home: const Scaffold(body: PengaturanScreen()),
         );
       },
     );

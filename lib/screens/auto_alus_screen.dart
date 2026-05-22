@@ -419,17 +419,46 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryTextColor =
         isDark ? Colors.white : const Color(0xFF13324E);
+    final secondaryTextColor =
+        isDark ? Colors.white70 : const Color(0xB313324E);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: primaryTextColor),
+          onPressed: () => Navigator.pop(context),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              Icons.notifications_none_rounded,
+              color: primaryTextColor,
+            ),
+            onPressed: () => Navigator.pop(context, 1),
+          ),
+          IconButton(
+            icon: Icon(Icons.account_circle, size: 30, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 2),
+          ),
+          IconButton(
+            icon: Icon(Icons.settings_outlined, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 3),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background decorative image
+          // Decorative background
           Opacity(
-            opacity: 0.08,
-            child: Image.network(
-              'https://api.builder.io/api/v1/image/assets/TEMP/08fd866c2beef0c7cbea717cffcaf7cf85516ab9?width=1536',
+            opacity: isDark ? 0.8 : 0.04,
+            child: Image.asset(
+              'assets/src/background.png',
               fit: BoxFit.cover,
             ),
           ),
@@ -437,83 +466,34 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
             bottom: false,
             child: Column(
               children: [
-                // ---- Header ----
+                // ── Title & Subtitle ─────────────────────────────────────
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Icon(
-                          Icons.arrow_back,
-                          color: primaryTextColor,
-                          size: 24,
-                        ),
-                      ),
                       RichText(
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: 'Iso',
+                              text: 'Auto ',
                               style: TextStyle(
-                                fontFamily: 'Noto Sans Javanese',
-                                fontSize: 24,
-                                fontWeight: FontWeight.w700,
-                                color: primaryTextColor,
-                              ),
-                            ),
-                            TextSpan(
-                              text: 'Jowo',
-                              style: TextStyle(
-                                fontFamily: 'Noto Sans Javanese',
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFFF6D1A5),
                               ),
                             ),
+                            TextSpan(
+                              text: 'Alus',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: primaryTextColor,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-
-                // ---- Scrollable Body ----
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Page title
-                        RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: 'Auto',
-                                style: TextStyle(
-                                  fontFamily: 'Noto Sans Javanese',
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFFF6D1A5),
-                                ),
-                              ),
-                              TextSpan(
-                                text: ' Alus',
-                                style: TextStyle(
-                                  fontFamily: 'Noto Sans Javanese',
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w700,
-                                  color: primaryTextColor,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
                         const SizedBox(height: 6),
 
                         // Subtitle
@@ -526,7 +506,18 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
                             height: 1.8,
                           ),
                         ),
-                        const SizedBox(height: 20),
+                      ],
+                    ),
+                  ),
+                  
+                  // ---- Scrollable Body ----
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 20),
 
                         // ---- Ngoko Card (Input) ----
                         _TranslatorCard(
@@ -600,8 +591,6 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
                   ),
                 ),
 
-                // ---- Bottom Nav Bar ----
-                _BottomNavBar(),
               ],
             ),
           ),

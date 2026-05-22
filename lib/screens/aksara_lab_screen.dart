@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -63,17 +64,55 @@ class _AksaraLabScreenState extends State<AksaraLabScreen> {
     });
   }
 
-  void _checkWriting() {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => _ResultSheet(
-        aksara: _selected,
-        strokeCount: _strokes.length,
-        totalPoints: _strokes.fold<int>(0, (sum, s) => sum + s.length),
-      ),
-    );
+  Future<void> _incrementAksaraTertulis() async {
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user != null) {
+      try {
+        final res = await Supabase.instance.client
+            .from('profiles')
+            .select('aksara_tertulis, level, xp_percent')
+            .eq('id', user.id)
+            .single();
+        final current = res['aksara_tertulis'] as int? ?? 0;
+        int level = res['level'] as int? ?? 1;
+        int xp = res['xp_percent'] as int? ?? 0;
+
+        // Tambah XP untuk nulis aksara (misal 15 XP)
+        xp += 15;
+        while (xp >= 100) {
+          level += 1;
+          xp -= 100;
+        }
+
+        await Supabase.instance.client
+            .from('profiles')
+            .update({
+              'aksara_tertulis': current + 1,
+              'level': level,
+              'xp_percent': xp,
+            })
+            .eq('id', user.id);
+      } catch (_) {}
+    }
+  }
+
+  void _checkWriting() async {
+    if (_strokes.isNotEmpty) {
+      await _incrementAksaraTertulis();
+    }
+    
+    if (mounted) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (_) => _ResultSheet(
+          aksara: _selected,
+          strokeCount: _strokes.length,
+          totalPoints: _strokes.fold<int>(0, (sum, s) => sum + s.length),
+        ),
+      );
+    }
   }
 
   @override
@@ -81,89 +120,91 @@ class _AksaraLabScreenState extends State<AksaraLabScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryTextColor =
         isDark ? Colors.white : const Color(0xFF13324E);
+    final secondaryTextColor =
+        isDark ? Colors.white70 : const Color(0xB313324E);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      bottomNavigationBar: const _BottomNavBar(),
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: IconThemeData(color: primaryTextColor),
-        title: RichText(
-          text: TextSpan(
-            children: [
-              TextSpan(
-                text: 'Iso',
-                style: TextStyle(
-                  color: primaryTextColor,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              TextSpan(
-                text: 'Jowo',
-                style: TextStyle(
-                  color: Color(0xFFF6D1A5),
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: primaryTextColor),
+          onPressed: () => Navigator.pop(context),
         ),
-        centerTitle: false,
+        actions: [
+          IconButton(
+            icon: Icon(
+              Icons.notifications_none_rounded,
+              color: primaryTextColor,
+            ),
+            onPressed: () => Navigator.pop(context, 1),
+          ),
+          IconButton(
+            icon: Icon(Icons.account_circle, size: 30, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 2),
+          ),
+          IconButton(
+            icon: Icon(Icons.settings_outlined, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 3),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: Stack(
         fit: StackFit.expand,
         children: [
           // Decorative background
           Opacity(
-            opacity: 0.06,
-            child: Image.network(
-              'https://api.builder.io/api/v1/image/assets/TEMP/6639e9376a4630c7aa92df3f84d2bcee94634ff3?width=1536',
+            opacity: isDark ? 0.8 : 0.04,
+            child: Image.asset(
+              'assets/src/background.png',
               fit: BoxFit.cover,
             ),
           ),
           SafeArea(
+            bottom: false,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Page title
+                // ── Title & Subtitle ─────────────────────────────────────
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 2),
-                  child: RichText(
-                      text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: 'Aksara',
-                          style: TextStyle(
-                            color: Color(0xFFF6D1A5),
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
-                          ),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Aksara ',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFFF6D1A5),
+                              ),
+                            ),
+                            TextSpan(
+                              text: 'Lab',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: primaryTextColor,
+                              ),
+                            ),
+                          ],
                         ),
-                        TextSpan(
-                          text: ' Lab',
-                          style: TextStyle(
-                            color: primaryTextColor,
-                            fontSize: 26,
-                            fontWeight: FontWeight.w700,
-                          ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Pilih aksara sing arep mbok sinaoni. Terus jajal tulis neng kanvas sebelah ngisor kuwi ya!',
+                        style: TextStyle(
+                          color: primaryTextColor,
+                          fontSize: 13,
+                          height: 1.5,
                         ),
-                      ],
-                    ),
-                  ),
-                ),
-                // Subtitle
-                Padding(
-                  padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
-                  child: Text(
-                    'Pilih aksara sing arep mbok sinaoni. Terus jajal tulis neng kanvas sebelah ngisor kuwi ya!',
-                    style: TextStyle(
-                      color: primaryTextColor,
-                      fontSize: 13,
-                      height: 1.5,
-                    ),
+                      ),
+                    ],
                   ),
                 ),
                 // Scrollable body

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:google_fonts/google_fonts.dart';
 // ─────────────────────────────────────────────────────────────────
 // AppColors – custom ThemeExtension carrying all brand-specific colors
 // ─────────────────────────────────────────────────────────────────
@@ -134,17 +134,20 @@ class AppTheme {
         useMaterial3: true,
         brightness: Brightness.dark,
         scaffoldBackgroundColor: AppColors.dark.background,
+        textTheme: GoogleFonts.poppinsTextTheme(
+          ThemeData(brightness: Brightness.dark).textTheme,
+        ),
         colorScheme: const ColorScheme.dark(
           primary: Color(0xFFC6964B),
           secondary: Color(0xFFC6964B),
           surface: Color(0xFF1E4A6E),
           error: Color(0xFFD02E2E),
         ),
-        appBarTheme: const AppBarTheme(
+        appBarTheme: AppBarTheme(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          iconTheme: IconThemeData(color: Colors.white),
-          titleTextStyle: TextStyle(
+          iconTheme: const IconThemeData(color: Colors.white),
+          titleTextStyle: GoogleFonts.poppins(
             color: Colors.white,
             fontSize: 22,
             fontWeight: FontWeight.w700,
@@ -157,18 +160,21 @@ class AppTheme {
         useMaterial3: true,
         brightness: Brightness.light,
         scaffoldBackgroundColor: AppColors.light.background,
+        textTheme: GoogleFonts.poppinsTextTheme(
+          ThemeData(brightness: Brightness.light).textTheme,
+        ),
         colorScheme: const ColorScheme.light(
           primary: Color(0xFF13324E),
           secondary: Color(0xFFC6964B),
           surface: Color(0xFFEEE5D8),
           error: Color(0xFFD02E2E),
         ),
-        appBarTheme: const AppBarTheme(
+        appBarTheme: AppBarTheme(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          iconTheme: IconThemeData(color: Color(0xFF13324E)),
-          titleTextStyle: TextStyle(
-            color: Color(0xFF13324E),
+          iconTheme: const IconThemeData(color: Color(0xFF13324E)),
+          titleTextStyle: GoogleFonts.poppins(
+            color: const Color(0xFF13324E),
             fontSize: 22,
             fontWeight: FontWeight.w700,
           ),

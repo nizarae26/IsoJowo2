@@ -276,75 +276,75 @@ class _PepakBattleScreenState extends State<PepakBattleScreen> {
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      bottomNavigationBar: _PepakBottomNavBar(onHome: () => Navigator.pop(context)),
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: primaryTextColor),
+          onPressed: () => Navigator.pop(context),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              Icons.notifications_none_rounded,
+              color: primaryTextColor,
+            ),
+            onPressed: () => Navigator.pop(context, 1),
+          ),
+          IconButton(
+            icon: Icon(Icons.account_circle, size: 30, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 2),
+          ),
+          IconButton(
+            icon: Icon(Icons.settings_outlined, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 3),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: Stack(
         fit: StackFit.expand,
         children: [
+          // Decorative background
           Opacity(
-            opacity: 0.06,
-            child: Image.network(
-              'https://api.builder.io/api/v1/image/assets/TEMP/08fd866c2beef0c7cbea717cffcaf7cf85516ab9?width=1536',
+            opacity: isDark ? 0.8 : 0.04,
+            child: Image.asset(
+              'assets/src/background.png',
               fit: BoxFit.cover,
             ),
           ),
           SafeArea(
             bottom: false,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Top bar
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Icon(Icons.arrow_back,
-                            color: primaryTextColor, size: 24),
-                      ),
-                      RichText(
-                        text: TextSpan(children: [
-                          TextSpan(
-                              text: 'Iso',
-                              style: TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w700,
-                                  color: primaryTextColor)),
-                          TextSpan(
-                              text: 'Jowo',
-                              style: TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFFF6D1A5))),
-                        ]),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Title & subtitle
+                // ── Title & Subtitle ─────────────────────────────────────
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       RichText(
-                        text: TextSpan(children: [
-                          TextSpan(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
                               text: 'Pepak ',
                               style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFFF6D1A5))),
-                          TextSpan(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFFF6D1A5),
+                              ),
+                            ),
+                            TextSpan(
                               text: 'Battle',
                               style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w700,
-                                  color: primaryTextColor)),
-                        ]),
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: primaryTextColor,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       const SizedBox(height: 4),
                       Text(

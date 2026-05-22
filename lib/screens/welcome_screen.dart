@@ -16,11 +16,12 @@ class WelcomeScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // Background decorative image
-          Image.network(
-            'https://api.builder.io/api/v1/image/assets/TEMP/aa8e2da8a48ceeb0d1cfc1bf9028e8e1c0a7fca9?width=1536',
-            fit: BoxFit.cover,
-            color: Colors.white.withOpacity(0.08),
-            colorBlendMode: BlendMode.modulate,
+          Opacity(
+            opacity: isDark ? 0.8 : 0.04,
+            child: Image.asset(
+              'assets/src/background.png',
+              fit: BoxFit.cover,
+            ),
           ),
           // Main content
           SafeArea(

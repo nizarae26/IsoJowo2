@@ -20,32 +20,32 @@ class _SongItem {
 
 const List<_SongItem> _playlist = [
   _SongItem(
-    title: 'Gendhang Chill - Relaxation',
-    duration: '03:14',
-    totalSeconds: 194,
+    title: 'Langgam Caping Gunung',
+    duration: '05:43',
+    totalSeconds: 343,
     audioUrl:
-        'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+        'https://archive.org/download/gamelan-jawa-offline_202208/%5BYT2mp3.info%5D%20-%20TOMBO%20KESEL%20__%20LANGGAM%20CAPING%20GUNUNG%20%20NINDY%20SHAKA%20%2864kbps%29.mp3',
   ),
   _SongItem(
-    title: 'Gendhang Macapat',
-    duration: '03:45',
-    totalSeconds: 225,
+    title: 'Kangen - Prigel Pangayu',
+    duration: '05:12',
+    totalSeconds: 312,
     audioUrl:
-        'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+        'https://archive.org/download/gamelan-jawa-offline_202208/%5BYT2mp3.info%5D%20-%20Prigel%20Pangayu%20-%20Kangen%20%28Official%20Music%20Video%29%20%2864kbps%29.mp3',
   ),
   _SongItem(
-    title: 'Gendhing Bonang',
-    duration: '02:20',
-    totalSeconds: 140,
+    title: 'Tetesing Tresno',
+    duration: '05:15',
+    totalSeconds: 315,
     audioUrl:
-        'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+        'https://archive.org/download/gamelan-jawa-offline_202208/%5BYT2mp3.info%5D%20-%20Tetesing%20Tresno%20-%20Rina%20Aditama%20-%20Kembar%20Campursari%20Sragenan%20Gayeng%20%28%20Official%20Music%20Video%20%29%20%2864kbps%29.mp3',
   ),
   _SongItem(
-    title: 'Gendhing Babat Layar',
-    duration: '04:14',
-    totalSeconds: 254,
+    title: 'Titip Tresno',
+    duration: '05:24',
+    totalSeconds: 324,
     audioUrl:
-        'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+        'https://archive.org/download/gamelan-jawa-offline_202208/%5BYT2mp3.info%5D%20-%20Titip%20Tresno%20-%20Rina%20Aditama%20-%20Kembar%20Campursari%20Sragenan%20Gayeng%20%28%20Official%20Music%20Video%20%29%20%2864kbps%29.mp3',
   ),
 ];
 
@@ -229,14 +229,41 @@ class _GendingChillScreenState extends State<GendingChillScreen>
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: primaryTextColor),
+          onPressed: () => Navigator.pop(context),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              Icons.notifications_none_rounded,
+              color: primaryTextColor,
+            ),
+            onPressed: () => Navigator.pop(context, 1),
+          ),
+          IconButton(
+            icon: Icon(Icons.account_circle, size: 30, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 2),
+          ),
+          IconButton(
+            icon: Icon(Icons.settings_outlined, color: primaryTextColor),
+            onPressed: () => Navigator.pop(context, 3),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: Stack(
         fit: StackFit.expand,
         children: [
-          // Background pattern
+          // Decorative background
           Opacity(
-            opacity: 0.08,
-            child: Image.network(
-              'https://api.builder.io/api/v1/image/assets/TEMP/08fd866c2beef0c7cbea717cffcaf7cf85516ab9?width=1536',
+            opacity: isDark ? 0.8 : 0.04,
+            child: Image.asset(
+              'assets/src/background.png',
               fit: BoxFit.cover,
             ),
           ),
@@ -244,23 +271,34 @@ class _GendingChillScreenState extends State<GendingChillScreen>
             bottom: false,
             child: Column(
               children: [
-                _buildTopBar(context),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const SizedBox(height: 8),
-                        // Page title
-                        Text(
-                          'Gendhing Chill',
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w700,
-                            color: primaryTextColor,
-                          ),
+                // ── Title & Subtitle ─────────────────────────────────────
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: 'Gendhing ',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFFF6D1A5),
+                              ),
+                            ),
+                            TextSpan(
+                              text: 'Chill',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: primaryTextColor,
+                              ),
+                            ),
+                          ],
                         ),
+                      ),
                         const SizedBox(height: 4),
                         Text(
                           'Dengarkan audio lantunan khas Jawa tradisional',
@@ -269,7 +307,16 @@ class _GendingChillScreenState extends State<GendingChillScreen>
                             color: secondaryTextColor,
                           ),
                         ),
-                        const SizedBox(height: 20),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 20),
                         // Player card
                         _buildPlayerCard(),
                         const SizedBox(height: 20),
@@ -285,13 +332,6 @@ class _GendingChillScreenState extends State<GendingChillScreen>
               ],
             ),
           ),
-          // Bottom nav bar (pinned)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: _buildBottomNav(context),
-          ),
         ],
       ),
     );
@@ -305,36 +345,27 @@ class _GendingChillScreenState extends State<GendingChillScreen>
         isDark ? Colors.white : const Color(0xFF13324E);
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.only(
+          top: MediaQuery.of(context).padding.top + 5,
+          left: 10,
+          right: 10),
       child: Row(
         children: [
-          GestureDetector(
-            onTap: () => Navigator.maybePop(context),
-            child: Icon(Icons.arrow_back, color: primaryTextColor, size: 24),
-          ),
+          IconButton(
+              icon: Icon(Icons.arrow_back, color: primaryTextColor),
+              onPressed: () => Navigator.pop(context)),
           const Spacer(),
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: 'Iso',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    color: primaryTextColor,
-                  ),
-                ),
-                TextSpan(
-                  text: 'Jowo',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFFF6D1A5),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          IconButton(
+              icon: Icon(Icons.notifications_none_rounded,
+                  color: primaryTextColor),
+              onPressed: () => Navigator.pop(context, 1)),
+          IconButton(
+              icon: Icon(Icons.account_circle,
+                  size: 30, color: primaryTextColor),
+              onPressed: () => Navigator.pop(context, 2)),
+          IconButton(
+              icon: Icon(Icons.settings_outlined, color: primaryTextColor),
+              onPressed: () => Navigator.pop(context, 3)),
         ],
       ),
     );

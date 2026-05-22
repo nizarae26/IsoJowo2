@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'pepak_battle_screen.dart';
 
 // ─── Quiz Question Model ──────────────────────────────────────────────────────
@@ -142,7 +143,40 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
     });
   }
 
-  void _onNext() {
+  Future<void> _saveScore() async {
+    if (_score == 0) return;
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user != null) {
+      try {
+        final res = await Supabase.instance.client
+            .from('profiles')
+            .select('skor_pepak_battle, level, xp_percent')
+            .eq('id', user.id)
+            .single();
+        final currentSkor = res['skor_pepak_battle'] as int? ?? 0;
+        int level = res['level'] as int? ?? 1;
+        int xp = res['xp_percent'] as int? ?? 0;
+
+        // Tambah XP (misal: 10 per jawaban benar)
+        xp += (_score * 10);
+        while (xp >= 100) {
+          level += 1;
+          xp -= 100;
+        }
+
+        await Supabase.instance.client
+            .from('profiles')
+            .update({
+              'skor_pepak_battle': currentSkor + (_score * 10),
+              'level': level,
+              'xp_percent': xp,
+            })
+            .eq('id', user.id);
+      } catch (_) {}
+    }
+  }
+
+  void _onNext() async {
     if (_phase != _QuizPhase.feedback) return;
     if (_currentIndex < _questions.length - 1) {
       setState(() {
@@ -151,8 +185,11 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
         _phase = _QuizPhase.answering;
       });
     } else {
-      setState(() => _phase = _QuizPhase.result);
-      _resultAnimController.forward();
+      await _saveScore();
+      if (mounted) {
+        setState(() => _phase = _QuizPhase.result);
+        _resultAnimController.forward();
+      }
     }
   }
 
@@ -239,9 +276,9 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
         children: [
           // Batik background
           Opacity(
-            opacity: 0.15,
-            child: Image.network(
-              'https://api.builder.io/api/v1/image/assets/TEMP/08fd866c2beef0c7cbea717cffcaf7cf85516ab9?width=1536',
+            opacity: isDark ? 0.8 : 0.04,
+            child: Image.asset(
+              'assets/src/background.png',
               fit: BoxFit.cover,
             ),
           ),
@@ -623,9 +660,9 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
         children: [
           // Batik background
           Opacity(
-            opacity: 0.15,
-            child: Image.network(
-              'https://api.builder.io/api/v1/image/assets/TEMP/08fd866c2beef0c7cbea717cffcaf7cf85516ab9?width=1536',
+            opacity: isDark ? 0.8 : 0.04,
+            child: Image.asset(
+              'assets/src/background.png',
               fit: BoxFit.cover,
             ),
           ),
